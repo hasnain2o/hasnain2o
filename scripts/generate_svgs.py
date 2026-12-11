@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Generates dist/snake.svg: a random-walking snake that eats contribution boxes."""
+"""Generates dist/snake.svg: a 5-box snake that roams the whole contribution grid
+along a random maze path, eating purple boxes that come back 5-6 moves later."""
 import json
 import os
 import pathlib
 import random
+import sys
 import urllib.request
+from collections import defaultdict
+
+sys.setrecursionlimit(10000)
 
 USER = "hasnain2o"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -15,18 +20,19 @@ BG = "#0d1117"
 BORDER = "#30363d"
 EMPTY = "#161b22"
 MUTED = "#8b949e"
-GREEN_LEVELS = ["#0e4429", "#006d32", "#26a641", "#39d353"]
-SNAKE_COLOR = "#2ea043"
+BOX_LEVELS = ["#3b2466", "#5b3a9a", "#8957e5", "#a371f7"]  # purple boxes by activity
+SNAKE_HEAD = "#e2c5ff"
+SNAKE_BODY = "#a371f7"
 
-# ---------- layout & behaviour ----------
+# ---------- snake behaviour ----------
 CELL, GAP = 11, 3
 STEP = CELL + GAP
 PAD_X, TOP = 22, 26
-BODY_LEN = 5                      # head + 5 body parts
-MOVES = 320                       # target moves per loop
-SECONDS_PER_MOVE = 0.12           # lower = faster
-RESPAWN_MIN, RESPAWN_MAX = 5, 6   # eaten box returns after this many snake moves
-BODY_OPACITY = [0.75, 0.6, 0.45, 0.3, 0.15]  # neck -> tail, head is solid
+BODY_LEN = 4                              # head + 4 body = 5 boxes long
+BODY_OPACITY = [0.7, 0.55, 0.4, 0.25]     # neck -> tail, head is solid
+SECONDS_PER_MOVE = 0.15                   # slow. higher = slower
+RESPAWN_MIN, RESPAWN_MAX = 5, 6           # eaten box returns after this many moves
+LOOPS = 4                                 # simulate a few loops so the state settles
 
 QUERY = """
 query($login: String!) {
@@ -70,97 +76,83 @@ def load_grid(calendar):
     return grid, len(calendar["weeks"])
 
 
-def neighbors(p, cols):
+def neighbors(p, cells):
     x, y = p
     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        nx, ny = x + dx, y + dy
-        if 0 <= nx < cols and 0 <= ny < 7:
-            yield (nx, ny)
+        n = (x + dx, y + dy)
+        if n in cells:
+            yield n
 
 
-def pick_next(state, cols, rng):
-    """Random move, but never into a cell that would trap the snake right away."""
-    occupied = set(state[1:])          # the tail cell frees up as the snake moves
-    opts = [n for n in neighbors(state[-1], cols) if n not in occupied]
-    if not opts:
-        return None
-    safe = [
-        n for n in opts
-        if any(m not in occupied and m != n for m in neighbors(n, cols))
-    ]
-    return rng.choice(safe or opts)
+def build_loop(cells, rng):
+    """Random spanning tree over all cells, then walk around it (Euler tour).
+    The result is a closed loop that visits every cell, adjacent steps only,
+    and looks random. The snake follows it forever without any jump."""
+    root = rng.choice(list(cells))
+    visited = {root}
+    children = defaultdict(list)
+    stack = [root]
+    while stack:
+        cur = stack[-1]
+        opts = [n for n in neighbors(cur, cells) if n not in visited]
+        if opts:
+            nxt = rng.choice(opts)
+            visited.add(nxt)
+            children[cur].append(nxt)
+            stack.append(nxt)
+        else:
+            stack.pop()
+
+    seq = [root]
+
+    def walk(u):
+        for v in children[u]:
+            seq.append(v)
+            walk(v)
+            seq.append(u)
+
+    walk(root)
+    seq.pop()  # last entry is root again. Drop it so the loop closes cleanly.
+    return seq
 
 
-def run_once(grid, cols, rng):
-    head = rng.choice(list(grid))
-    body = [head]
-    while len(body) <= BODY_LEN:
-        opts = [n for n in neighbors(body[-1], cols) if n not in body]
-        if not opts:
-            return None
-        body.append(rng.choice(opts))
+def simulate(grid, cells, seq, rng):
+    """Run the eating logic for several loops. Return the state at the start of the
+    last loop and every visibility change inside that loop."""
+    L = len(seq)
+    delay = {c: rng.randint(RESPAWN_MIN, RESPAWN_MAX) for c in cells}
+    visible = {c: grid[c] > 0 for c in cells}
+    pending = defaultdict(list)
+    changes = defaultdict(list)
+    last_start = (LOOPS - 1) * L
+    init = None
 
-    state = list(reversed(body))       # tail ... head
-    states = [state]
-    visible = {c: grid[c] > 0 for c in grid}
-    for c in state:
-        visible[c] = False
-    visible0 = dict(visible)
-
-    respawn = {}
-    for c in state:
-        if grid[c] > 0:
-            respawn.setdefault(rng.randint(RESPAWN_MIN, RESPAWN_MAX), []).append(c)
-
-    events = {}
-    for t in range(1, MOVES + 1):
-        for c in respawn.pop(t, []):
+    for t in range(LOOPS * L):
+        if t == last_start:
+            init = dict(visible)
+        for c in pending.pop(t, []):
             visible[c] = True
-            events.setdefault(c, []).append((t, True))
+            if t >= last_start:
+                changes[c].append((t - last_start, True))
+        head = seq[t % L]
+        if visible[head]:
+            visible[head] = False
+            pending[t + delay[head]].append(head)
+            if t >= last_start:
+                changes[head].append((t - last_start, False))
 
-        nxt = pick_next(state, cols, rng)
-        if nxt is None:
-            break
-
-        if visible[nxt]:
-            visible[nxt] = False
-            events.setdefault(nxt, []).append((t, False))
-            respawn.setdefault(t + rng.randint(RESPAWN_MIN, RESPAWN_MAX), []).append(nxt)
-
-        state = state[1:] + [nxt]
-        states.append(state)
-
-    if len(states) < MOVES * 0.9:      # too short: trapped early, try again
-        return None
-    return states, events, visible0
+    return init, changes, dict(visible), L
 
 
-def simulate(grid, cols, rng):
-    for _ in range(500):
-        result = run_once(grid, cols, rng)
-        if result:
-            return result
-    raise SystemExit("Could not build a long enough snake path")
-
-
-def level_color(count, peak):
-    idx = min(3, int(count / peak * 4))
-    return GREEN_LEVELS[idx]
-
-
-def make_svg(grid, cols, rng):
-    states, events, visible0 = simulate(grid, cols, rng)
-    T = len(states) - 1
-    dur = round(T * SECONDS_PER_MOVE, 2)
-    peak = max(grid.values()) or 1
+def make_svg(grid, cells, cols, seq, init, changes, end_state, L):
+    dur = round(L * SECONDS_PER_MOVE, 2)
 
     width = PAD_X * 2 + cols * STEP - GAP
     height = TOP + 7 * STEP - GAP + 22
 
-    def xy(col, row):
+    def xy(c):
+        col, row = c
         return PAD_X + col * STEP, TOP + row * STEP
-
-    time_keys = ";".join(f"{t / T:.5f}" for t in range(T + 1))
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
@@ -168,51 +160,51 @@ def make_svg(grid, cols, rng):
         f'<text x="{width - PAD_X}" y="20" text-anchor="end" font-family="monospace" font-size="13" fill="{MUTED}">hasnain2o</text>',
     ]
 
-    # empty cells
-    for (col, row) in grid:
-        x, y = xy(col, row)
+    # empty background cells
+    for c in cells:
+        x, y = xy(c)
         parts.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{EMPTY}"/>')
 
-    # green boxes: fade out when eaten, return later
-    for (col, row), count in grid.items():
-        if count == 0:
+    # purple boxes: disappear when the snake eats them, come back later
+    peak = max(grid.values()) or 1
+    for c in cells:
+        if grid[c] == 0:
             continue
-        x, y = xy(col, row)
-        color = level_color(count, peak)
-        init = 1 if visible0[(col, row)] else 0
-        ev = events.get((col, row))
-        if not ev:
-            parts.append(
-                f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{color}" opacity="{init}"/>'
-            )
-            continue
-        points = {0.0: init}
-        for t, vis in ev:
-            points[round(t / T, 5)] = 1 if vis else 0
-        keys = sorted(points)
+        x, y = xy(c)
+        idx = min(3, int(grid[c] / peak * 4))
+        color = BOX_LEVELS[idx]
+        pts = {0.0: 1 if init[c] else 0}
+        for tn, val in changes.get(c, []):
+            pts[round(tn / L, 5)] = 1 if val else 0
+        pts[1.0] = 1 if end_state[c] else 0
+        keys = sorted(pts)
         kts = ";".join(f"{k:.5f}" for k in keys)
-        vals = ";".join(str(points[k]) for k in keys)
+        vals = ";".join(str(pts[k]) for k in keys)
         parts.append(
-            f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{color}" opacity="{init}">'
+            f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{color}" opacity="{pts[0.0]}">'
             f'<animate attributeName="opacity" calcMode="discrete" dur="{dur}s" repeatCount="indefinite" '
             f'keyTimes="{kts}" values="{vals}"/></rect>'
         )
 
     # snake: tail first, head last so it sits on top
+    key_times = ";".join(f"{t / L:.5f}" for t in range(L + 1))
     for k in range(BODY_LEN, -1, -1):
         xs, ys = [], []
-        for st in states:
-            col, row = st[-1 - k]
-            px, py = xy(col, row)
+        for t in range(L + 1):
+            px, py = xy(seq[(t - k) % L])
             xs.append(str(px))
             ys.append(str(py))
-        opacity = 1 if k == 0 else BODY_OPACITY[k - 1]
+        if k == 0:
+            color, opacity = SNAKE_HEAD, 1
+        else:
+            color, opacity = SNAKE_BODY, BODY_OPACITY[k - 1]
         parts.append(
-            f'<rect x="{xs[0]}" y="{ys[0]}" width="{CELL}" height="{CELL}" rx="2" fill="{SNAKE_COLOR}" opacity="{opacity}">'
-            f'<animate attributeName="x" calcMode="linear" dur="{dur}s" repeatCount="indefinite" '
-            f'keyTimes="{time_keys}" values="{";".join(xs)}"/>'
-            f'<animate attributeName="y" calcMode="linear" dur="{dur}s" repeatCount="indefinite" '
-            f'keyTimes="{time_keys}" values="{";".join(ys)}"/>'
+            f'<rect x="{xs[0]}" y="{ys[0]}" width="{CELL}" height="{CELL}" rx="2" '
+            f'fill="{color}" opacity="{opacity}">'
+            f'<animate attributeName="x" dur="{dur}s" repeatCount="indefinite" '
+            f'keyTimes="{key_times}" values="{";".join(xs)}"/>'
+            f'<animate attributeName="y" dur="{dur}s" repeatCount="indefinite" '
+            f'keyTimes="{key_times}" values="{";".join(ys)}"/>'
             "</rect>"
         )
 
@@ -224,9 +216,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     calendar = fetch_calendar()
     grid, cols = load_grid(calendar)
-    svg = make_svg(grid, cols, random.Random())
+    cells = set(grid.keys())
+    rng = random.Random()
+    seq = build_loop(cells, rng)
+    init, changes, end_state, L = simulate(grid, cells, seq, rng)
+    svg = make_svg(grid, cells, cols, seq, init, changes, end_state, L)
     (OUT / "snake.svg").write_text(svg, encoding="utf-8")
-    print("Done: dist/snake.svg")
+    print(f"Done: dist/snake.svg ({L} moves per loop, {len(cells)} cells)")
 
 
 if __name__ == "__main__":

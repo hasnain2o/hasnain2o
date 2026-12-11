@@ -1,4 +1,4 @@
-name: Generate terminal and snake
+name: Generate snake
 
 on:
   schedule:
@@ -16,13 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate SVGs
+      - name: Generate snake SVG
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/generate_svgs.py
 
-      - name: Commit updated SVGs
+      - name: Commit updated SVG
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: update terminal and snake svg"
-          file_pattern: dist/*.svg
+          commit_message: "chore: update snake svg"
+          file_pattern: dist/snake.svg

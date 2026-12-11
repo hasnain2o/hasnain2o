@@ -369,7 +369,7 @@
 <rect x="736" y="64" width="11" height="11" rx="2" fill="#161b22"/>
 <rect x="750" y="64" width="11" height="11" rx="2" fill="#161b22"/>
 <rect x="750" y="78" width="11" height="11" rx="2" fill="#161b22"/>
-<rect x="750" y="92" width="11" height="11" rx="2" fill="#26a641"><animate attributeName="fill" values="#26a641;#26a641;#161b22;#161b22" keyTimes="0;0.98922;0.99022;1" dur="27.75s" repeatCount="indefinite"/></rect>
+<rect x="750" y="92" width="11" height="11" rx="2" fill="#006d32"><animate attributeName="fill" values="#006d32;#006d32;#161b22;#161b22" keyTimes="0;0.98922;0.99022;1" dur="27.75s" repeatCount="indefinite"/></rect>
 <rect x="750" y="106" width="11" height="11" rx="2" fill="#161b22"/>
 <rect x="750" y="120" width="11" height="11" rx="2" fill="#161b22"/>
 <rect x="750" y="134" width="11" height="11" rx="2" fill="#39d353"><animate attributeName="fill" values="#39d353;#39d353;#161b22;#161b22" keyTimes="0;0.99730;0.99830;1" dur="27.75s" repeatCount="indefinite"/></rect>

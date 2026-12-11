@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="dist/terminal.svg" alt="terminal" width="100%" />
-</p>
-
-<p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3000&pause=800&color=3FB950&center=true&vCenter=true&width=700&lines=Computer+Engineering+%40+UET;Aspiring+SAP+ABAP+Developer;Problem+solver+in+progress..." alt="typing" />
 </p>
 
@@ -37,13 +33,6 @@ $ cat roadmap.md
 | Certification | Issuer | Date |
 |---|---|---|
 | Add your certificate | Issuer | Mon YYYY |
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=hasnain2o&show_icons=true&theme=tokyonight&hide_border=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=hasnain2o&layout=compact&theme=tokyonight&hide_border=true" />
-</p>
 
 ## 🟩 Contribution Snake
 

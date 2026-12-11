@@ -1,8 +1,19 @@
 <p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:1F6FEB,100:0D1117&height=220&section=header&text=Hasnain%20Saleem&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=38" alt="banner" width="100%" />
+</p>
+
+<p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3000&pause=800&color=3FB950&center=true&vCenter=true&width=700&lines=Computer+Engineering+%40+UET;Aspiring+SAP+ABAP+Developer;Problem+solver+in+progress..." alt="typing" />
 </p>
 
 ---
+
+## 👋 About Me
+
+- 🎓 **Education:** Computer Engineering student at UET
+- 🎯 **Career Goal:** SAP ABAP Developer, Enterprise Software Development mein kaam karna
+- 🧠 **Currently focused on:** Data Structures & Algorithms, Problem Solving, Git & GitHub, SAP Fundamentals
+- 💡 **Interests:** SAP ABAP, Enterprise Applications, Software Development, Problem Solving, Technology
 
 ## 🛠️ Tech Stack
 

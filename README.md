@@ -1,74 +1,115 @@
-<h1 align="center">Hi 👋, I'm Hasnain Saleem</h1>
+<div align="center">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&color=00FFAA&center=true&vCenter=true&width=900&lines=Aspiring+SAP+ABAP+Developer;Computer+Engineering+Student;C%2B%2B+%7C+Python+%7C+SQL;Future+Enterprise+Software+Engineer" />
-</p>
+# Hi 👋, I'm Hasnain Saleem
 
-```text
-╔══════════════════════════════════════════════════════════╗
-║                     HASNAIN SALEEM                      ║
-╚══════════════════════════════════════════════════════════╝
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=2500&pause=1000&color=00F79A&center=true&vCenter=true&width=700&lines=Aspiring+SAP+ABAP+Developer;Computer+Engineering+Student;C%2B%2B+%7C+Python+%7C+SQL;Future+Enterprise+Software+Engineer" />
 
-👨‍🎓 Status      : Student
-🎯 Goal        : SAP ABAP Developer
-💻 Languages   : C++, Python, SQL
-📚 Learning    : DSA, Git, SAP Roadmap
-⚡ Strength    : Consistency & Problem Solving
-🚀 Future      : SAP Enterprise Applications
+</div>
 
+<hr>
+
+```yaml
+┌──────────────────────────────────────────────┐
+│              HASNAIN SALEEM                  │
+└──────────────────────────────────────────────┘
+
+Status      : Student
+Goal        : SAP ABAP Developer
+Languages   : C++, Python, SQL
+Learning    : DSA, Git, SAP Fundamentals
+Focus       : Enterprise Applications
+University  : UET
+Portfolio   : Building Every Day
 ```
 
-## 🛠 Tech Stack
+## 🌐 Connect With Me
 
-https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus
-https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python
-https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql
-https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git
-https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github
+<p align="center">
+<a href="mailto:YOUR_EMAIL@gmail.com">
+<img src="https://skillicons.dev/icons?i=gmail" />
+</a>
+<a href="https://github.com/hasnain2o">
+<img src="https://skillicons.dev/icons?i=github" />
+</a>
+<a href="#">
+<img src="https://skillicons.dev/icons?i=linkedin" />
+</a>
+</p>
+
+---
+
+## 🛠 Languages & Tools
+
+<p align="center">
+<img src="https://skillicons.dev/icons?i=cpp,python,mysql,git,github,vscode,bash,linux" />
+</p>
 
 ---
 
 ## 🚀 Current Mission
 
-```txt
+```text
 [✓] Master C++
-[✓] Improve Python Skills
+[✓] Improve Python
 [✓] Learn SQL
-[ ] Build Strong Portfolio
+[ ] Build Portfolio Projects
 [ ] Learn SAP Fundamentals
-[ ] SAP ABAP Development
+[ ] Become SAP ABAP Developer
 ```
+
+---
+
+## 📊 Most Used Languages
+
+<p align="center">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hasnain2o&layout=compact&theme=tokyonight&hide_border=true" />
+</p>
 
 ---
 
 ## 📈 GitHub Stats
 
-https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=tokyonight
-
-https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=tokyonight
+<p align="center">
+<img src="https://github-readme-stats.vercel.app/api?username=hasnain2o&show_icons=true&theme=tokyonight&hide_border=true" />
+</p>
 
 ---
 
 ## 🔥 Contribution Streak
 
-https://github-readme-streak-stats.herokuapp.com/?user=YOUR_USERNAME&theme=tokyonight
+<p align="center">
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=hasnain2o&theme=tokyonight&hide_border=true" />
+</p>
 
 ---
 
-## 🎯 2027 Goals
+## 🏆 Profile Summary
 
-```text
-► Build Real Projects
-► Learn ABAP Development
-► SAP Internship
-► Enterprise Software Development
-► SAP Certification
-```
+<p align="center">
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hasnain2o&theme=tokyonight" />
+</p>
 
 ---
 
-## 📫 Connect
+## 📊 Productivity Stats
 
-LinkedIn : Coming Soon
+<p align="center">
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hasnain2o&theme=tokyonight" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hasnain2o&theme=tokyonight" />
+</p>
 
-Email : your-email@gmail.com
+---
+
+## 👀 Profile Views
+
+<p align="center">
+<img src="https://komarev.com/ghpvc/?username=hasnain2o&label=PROFILE+VIEWS&color=0e75b6&style=for-the-badge" />
+</p>
+
+---
+
+<div align="center">
+
+### 💡 Learning Today, Building Tomorrow 🚀
+
+</div>

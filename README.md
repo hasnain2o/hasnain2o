@@ -1,16 +1,72 @@
-## Hi there 👋
+<h1 align="center">Hi 👋, I'm Hasnain Saleem</h1>
 
-<!--
-**hasnain2o/hasnain2o** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<h3 align="center">
+Aspiring SAP ABAP Developer | CS Student | Problem Solver
+</h3>
 
-Here are some ideas to get you started:
+<p align="center">
+🚀 Building strong foundations in Software Development and preparing for a career in SAP.
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## 👨‍💻 About Me
+
+- 🎓 Student at UET
+- 🌱 Currently learning Software Development & SAP Technologies
+- 💻 Languages: C++, Python, SQL
+- 🎯 Goal: Become a SAP ABAP Developer
+- 📚 Passionate about solving problems and building practical projects
+- ⚡ Always learning something new
+
+---
+
+## 🛠️ Tech Stack
+
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
+![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+---
+
+## 🚀 Current Focus
+
+```text
+✅ C++
+✅ Python
+✅ SQL
+✅ Git & GitHub
+🔄 Data Structures & Algorithms
+🎯 SAP ABAP Roadmap
+```
+
+---
+
+## 📈 GitHub Stats
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=tokyonight)
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=tokyonight)
+
+---
+
+## 🔥 Contribution Streak
+
+![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=YOUR_USERNAME&theme=tokyonight)
+
+---
+
+## 📫 Connect With Me
+
+- LinkedIn (Soon)
+- Email: your-email@example.com
+
+---
+
+⭐ Learning today, building tomorrow.
